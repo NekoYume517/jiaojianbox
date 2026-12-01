@@ -13,6 +13,7 @@ CREATE INDEX IF NOT EXISTS ix_message_media_owner ON message_media(user_id,messa
 CREATE TABLE IF NOT EXISTS analysis_batches(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,source TEXT NOT NULL,account_id TEXT NOT NULL,conversation_id TEXT NOT NULL,session_id TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'collecting',latest_at TEXT NOT NULL,ready_at REAL NOT NULL,error TEXT NOT NULL DEFAULT '',attempts INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS analysis_batch_items(batch_id TEXT NOT NULL REFERENCES analysis_batches(id),message_id TEXT NOT NULL REFERENCES messages(id),PRIMARY KEY(batch_id,message_id));
 CREATE INDEX IF NOT EXISTS ix_analysis_batches_ready ON analysis_batches(state,ready_at);
+CREATE INDEX IF NOT EXISTS ix_analysis_batch_items_message ON analysis_batch_items(message_id);
         CREATE INDEX IF NOT EXISTS ix_tasks_owner ON tasks(user_id);
         CREATE INDEX IF NOT EXISTS ix_files_task ON attachments(user_id,task_id);
         CREATE TABLE IF NOT EXISTS llm_settings(user_id TEXT PRIMARY KEY REFERENCES users(id), payload TEXT, secret TEXT);

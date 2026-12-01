@@ -280,6 +280,7 @@ func New(database *store.Store, assets fs.FS, version string) (*Server, error) {
 		return nil, err
 	}
 	s.resumePendingNotificationWindows(context.Background())
+	s.reconcileNotificationWindowFailures(context.Background())
 	ctx, cancel := context.WithCancel(context.Background())
 	s.cancel = cancel
 	s.startWorker(ctx, "analysis", s.analyzeWorker)
